@@ -4,10 +4,7 @@ import collection.CustomList;
 import model.Bus;
 import strategy.SortStrategy;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.nio.file.Files;
-import java.nio.file.Path;
+
 import java.util.Comparator;
 import java.util.function.ToIntFunction;
 
