@@ -13,27 +13,6 @@ import java.util.function.ToIntFunction;
 
 public class BusSorter {
 
-    public static CustomList<Bus> readFromFile(Path path) throws IOException {
-        CustomList<Bus> buses = new collection.ArrayCustomList<>();
-        try (BufferedReader reader = Files.newBufferedReader(path)) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                if (line.isBlank()) {
-                    continue;
-                }
-                String[] parts = line.split(";");
-                if (parts.length != 3) {
-                    throw new IllegalArgumentException("Не верный формат: " + line);
-                }
-                String number = parts[0].trim();
-                String model = parts[1].trim();
-                int mileage = Integer.parseInt(parts[2].trim());
-                buses.add(new Bus.Builder().number(number).model(model).mileage(mileage).build());
-            }
-        }
-        return buses;
-    }
-
     public static void sort(CustomList<Bus> list, Comparator<Bus> comparator, SortStrategy<Bus> strategy) {
         strategy.sort(list, comparator);
     }
