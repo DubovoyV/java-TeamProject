@@ -3,7 +3,6 @@ package strategy;
 import collection.CustomList;
 import model.Bus;
 
-
 import java.util.Comparator;
 import java.util.function.ToIntFunction;
 
@@ -31,6 +30,14 @@ public class BusSorter {
 
     public static SortStrategy<Bus> bubbleSortStrategy() {
         return new BubbleSortStrategy();
+    }
+
+    public static SortStrategy<Bus> selectionSortStrategy() {
+        return new SelectionSortStrategy();
+    }
+
+    public static SortStrategy<Bus> insertionSortStrategy() {
+        return new InsertionSortStrategy();
     }
 
     public static SortStrategy<Bus> evenNumericFieldSortStrategy(ToIntFunction<Bus> keyExtractor) {
