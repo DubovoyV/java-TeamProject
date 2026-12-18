@@ -1,8 +1,7 @@
-package sort;
+package strategy;
 
 import collection.CustomList;
 import model.Bus;
-import strategy.SortStrategy;
 
 import java.util.Comparator;
 

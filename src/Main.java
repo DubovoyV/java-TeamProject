@@ -1,9 +1,7 @@
 import collection.ArrayCustomList;
 import collection.CustomList;
 import model.Bus;
-import sort.BubbleSortStrategy;
-import sort.BusSorter;
-import sort.EvenNumericFieldSortStrategy;
+import strategy.BusSorter;
 import strategy.SortStrategy;
 
 import java.nio.file.Path;
