@@ -17,7 +17,7 @@ public class DataGenerator {
 
     public static List<String> generateBuses(int count, Random random) {
         if (count < 0) {
-            throw new IllegalArgumentException("count must not be negative");
+            throw new IllegalArgumentException("Число должно быть не отрицательным");
         }
 
         List<String> lines = new ArrayList<>(count);
