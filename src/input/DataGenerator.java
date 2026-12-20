@@ -14,6 +14,7 @@ import java.util.Random;
 import java.util.stream.IntStream;
 
 public class DataGenerator {
+    private static final char[] ALLOWED_LETTERS = {'А', 'В', 'Е', 'К', 'М', 'Н', 'О', 'Р', 'С', 'Т', 'У', 'Х'};
     private static final String[] MODELS = {"PAZ", "MAZ", "GAZ", "LiAZ", "Neoplan", "MAN", "Ikarus"};
     private static final int MILEAGE_MAX = 10000000;
     private final Random random;
@@ -52,8 +53,7 @@ public class DataGenerator {
     }
 
     private char randomLetter() {
-        // Кириллица А-Я (без Ё) — под regex BusValidator
-        return (char) ('А' + random.nextInt(32));
+        return ALLOWED_LETTERS[random.nextInt(ALLOWED_LETTERS.length)];
     }
 
     private String randomModel() {
