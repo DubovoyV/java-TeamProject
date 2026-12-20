@@ -1,5 +1,9 @@
 package input;
 
+import collection.ArrayCustomList;
+import collection.CustomList;
+import model.Bus;
+
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -7,45 +11,53 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+import java.util.stream.IntStream;
 
 public class DataGenerator {
     private static final String[] MODELS = {"PAZ", "MAZ", "GAZ", "LiAZ", "Neoplan", "MAN", "Ikarus"};
+    private static final int MILEAGE_MAX = 10000000;
+    private final Random random;
 
-    public static List<String> generateBuses(int count) {
-        return generateBuses(count, new Random());
+    public DataGenerator() {
+        this(new Random());
     }
 
-    public static List<String> generateBuses(int count, Random random) {
+    public DataGenerator(Random random) {
+        this.random = random;
+    }
+
+    public CustomList<Bus> generate(int count) {
         if (count < 0) {
-            throw new IllegalArgumentException("Число должно быть не отрицательным");
+            throw new IllegalArgumentException("Количество не может быть отрицательным: " + count);
         }
-
-        List<String> lines = new ArrayList<>(count);
-        for (int i = 0; i < count; i++) {
-            String number = String.format("%c%03d%c%c%02d",
-                    (char) ('A' + random.nextInt(26)),
-                    random.nextInt(1000),
-                    (char) ('A' + random.nextInt(26)),
-                    (char) ('A' + random.nextInt(26)),
-                    random.nextInt(100));
-            String model = MODELS[random.nextInt(MODELS.length)];
-            int mileage = random.nextInt(300001);
-            lines.add(number + ";" + model + ";" + mileage);
-        }
-        return lines;
+        CustomList<Bus> result = new ArrayCustomList<>();
+        IntStream.range(0, count)
+                .mapToObj(i -> Bus.builder()
+                        .number(randomNumber())
+                        .model(randomModel())
+                        .mileage(random.nextInt(MILEAGE_MAX + 1))
+                        .build())
+                .forEach(result::add);
+        return result;
     }
 
-    public static void writeBuses(Path path, List<String> lines) throws IOException {
-        Path parent = path.toAbsolutePath().getParent();
-        if (parent != null) {
-            Files.createDirectories(parent);
-        }
-        Files.write(path, lines, StandardCharsets.UTF_8);
+    private String randomNumber() {
+        // Формат: буква, 3 цифры, 2 буквы, 2 цифры. Пример: А123ВС77
+        return String.format("%c%03d%c%c%02d",
+                randomLetter(),
+                random.nextInt(1000),
+                randomLetter(),
+                randomLetter(),
+                random.nextInt(100));
     }
 
-    public static void main(String[] args) throws Exception {
-        int count = args.length > 0 ? Integer.parseInt(args[0]) : 20;
-        Path output = args.length > 1 ? Path.of(args[1]) : Path.of("data", "buses.txt");
-        writeBuses(output, generateBuses(count));
+    private char randomLetter() {
+        // Кириллица А-Я (без Ё) — под regex BusValidator
+        return (char) ('А' + random.nextInt(32));
     }
+
+    private String randomModel() {
+        return MODELS[random.nextInt(MODELS.length)];
+    }
+
 }
