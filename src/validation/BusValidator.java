@@ -9,7 +9,7 @@ public class BusValidator implements Validator{
     private static final int MODEL_MAX_LENGTH = 50;
     private static final int MILEAGE_MAX = 10000000;
     private static final Pattern NUMBER_PATTERN =
-            Pattern.compile("^[А-ЯA-Z]\\d{3}[А-ЯA-Z]{2}\\d{2,3}$");
+            Pattern.compile("^[АВЕКМНОРСТУХ]\\d{3}[АВЕКМНОРСТУХ]{2}\\d{2,3}$");
 
     @Override
     public boolean isValidNumber(String number) {
