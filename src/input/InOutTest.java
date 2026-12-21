@@ -10,7 +10,7 @@ import java.util.List;
 import java.util.Scanner;
 import java.util.stream.Stream;
 
-public class inOutTest {
+public class InOutTest {
     public static void main(String[] args) throws Exception {
         testReadValidFile();
         testReadFileWithInvalidLine();

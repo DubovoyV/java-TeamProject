@@ -6,7 +6,8 @@ import validation.ValidationException;
 import java.util.Scanner;
 
 public class BusInput {
-    public Bus readBus(Scanner scanner) {
+    public Bus readBus(
+            Scanner scanner) {
         while (true) {
             System.out.print("Введите номер (например, А123ВС77): ");
             String number = scanner.nextLine().trim();
